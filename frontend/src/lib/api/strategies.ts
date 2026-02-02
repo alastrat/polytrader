@@ -17,7 +17,7 @@ export const strategiesApi = {
     api.get<Strategy>(`/strategies/${id}`),
 
   create: (botId: string, data: StrategyCreateInput) =>
-    api.post<Strategy & { message: string }>(`/bots/${botId}/strategies`, data),
+    api.post<Strategy & { message: string }>('/strategies', { ...data, bot_id: botId }),
 
   update: (id: string, data: StrategyUpdateInput) =>
     api.patch<Strategy & { message: string }>(`/strategies/${id}`, data),

@@ -50,8 +50,16 @@ class Settings(BaseSettings):
     gas_price_multiplier: float = Field(default=1.1)
 
     # AI/ML
+    openai_api_key: Optional[str] = Field(default=None)
     anthropic_api_key: Optional[str] = Field(default=None)
+    groq_api_key: Optional[str] = Field(default=None)
     news_api_key: Optional[str] = Field(default=None)
+
+    # Agent Configuration
+    agent_data_dir: str = Field(default="data/agents")
+    default_llm_provider: str = Field(default="groq")
+    default_llm_model: str = Field(default="llama-3.3-70b-versatile")
+    agent_max_turns: int = Field(default=20)
 
     # Notifications
     telegram_bot_token: Optional[str] = Field(default=None)

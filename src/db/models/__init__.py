@@ -10,6 +10,7 @@ from src.db.models.signal import Signal
 from src.db.models.snapshot import DailySnapshot
 from src.db.models.withdrawal import Withdrawal
 from src.db.models.audit import AuditLog
+from src.db.models.agent import Agent
 
 __all__ = [
     "User",
@@ -24,4 +25,5 @@ __all__ = [
     "DailySnapshot",
     "Withdrawal",
     "AuditLog",
+    "Agent",
 ]

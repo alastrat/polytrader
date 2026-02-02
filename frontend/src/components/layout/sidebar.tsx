@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   Bot,
+  Brain,
   BrainCircuit,
   Store,
   Layers,
@@ -34,6 +35,11 @@ const navItems: NavItem[] = [
     title: 'Bots',
     href: '/bots',
     icon: Bot,
+  },
+  {
+    title: 'AI Agents',
+    href: '/agents',
+    icon: Brain,
   },
   {
     title: 'Strategies',

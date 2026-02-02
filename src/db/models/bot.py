@@ -45,6 +45,9 @@ class BotConfig(BaseModel):
     withdrawals = relationship(
         "Withdrawal", back_populates="bot", cascade="all, delete-orphan"
     )
+    agents = relationship(
+        "Agent", back_populates="bot", cascade="all, delete-orphan"
+    )
 
     def __repr__(self) -> str:
         return f"<BotConfig(id={self.id}, name={self.name}, mode={self.mode})>"

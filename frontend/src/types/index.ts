@@ -320,3 +320,113 @@ export interface DashboardStats {
   open_positions: number;
   win_rate?: number;
 }
+
+// Agent types
+export type AgentPersonality = 'superforecaster' | 'aggressive' | 'conservative' | 'contrarian';
+
+export interface Agent {
+  id: string;
+  bot_id: string;
+  name: string;
+  llm_provider: string;
+  llm_model: string;
+  personality: AgentPersonality;
+  custom_instructions?: string;
+  is_active: boolean;
+  current_session_id?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AgentCreateInput {
+  name: string;
+  llm_provider?: string;
+  llm_model?: string;
+  personality?: AgentPersonality;
+  custom_instructions?: string;
+}
+
+export interface AgentUpdateInput {
+  name?: string;
+  llm_provider?: string;
+  llm_model?: string;
+  personality?: AgentPersonality;
+  custom_instructions?: string;
+  is_active?: boolean;
+}
+
+export interface AgentMessage {
+  content: string;
+  session_id?: string;
+}
+
+export interface AgentMessageResponse {
+  response: string;
+  session_id: string;
+  turns_used?: number;
+}
+
+export interface TradeCycleResponse {
+  response: string;
+  session_id: string;
+  trades_executed: number;
+  markets_analyzed: number;
+  passed: boolean;
+  duration_seconds: number;
+}
+
+export interface AgentMemory {
+  files: Record<string, string>;
+  total_files: number;
+}
+
+export interface SessionSummary {
+  session_id: string;
+  turns: number;
+  tool_calls: number;
+  started_at?: string;
+  last_activity?: string;
+}
+
+export interface SessionTurn {
+  timestamp: string;
+  user_message: string;
+  tool_calls: ToolCallRecord[];
+  tool_results: unknown[];
+  assistant_response: string;
+}
+
+export interface ToolCallRecord {
+  id: string;
+  name: string;
+  arguments: Record<string, unknown>;
+}
+
+export interface SchedulerConfig {
+  trade_interval_hours: number;
+  review_interval_hours: number;
+  run_immediately: boolean;
+}
+
+export interface SchedulerStatus {
+  agent_id: string;
+  bot_id: string;
+  personality: string;
+  trade_interval: number;
+  review_interval: number;
+  started_at?: string;
+  last_trade_cycle?: string;
+  last_review?: string;
+  next_trade_cycle?: string;
+  next_review?: string;
+  cycles_completed: number;
+}
+
+export interface AgentStatus {
+  agent_id: string;
+  is_active: boolean;
+  current_session?: string;
+  queue_length: number;
+  active_task: boolean;
+  has_session: boolean;
+}
